@@ -1,0 +1,49 @@
+{
+  "name": "mamba-meta-ad-library-monitor",
+  "displayName": "Meta Ad Library Monitor",
+  "version": "1.2.1",
+  "description": "MCP server for the Mamba Labs Meta Ad Library Monitor actor on Apify. Find a company active Facebook and Instagram ads through the Meta Ad Library API.",
+  "author": {
+    "name": "Mamba Labs",
+    "email": "labs@mambamindsetgrowth.com",
+    "url": "https://mambabuilt.com"
+  },
+  "homepage": "https://mambabuilt.com/servers/meta-ad-library-monitor",
+  "repository": "https://github.com/mambalabsdev/mcp-meta-ad-library-monitor",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "meta-ads",
+    "facebook",
+    "instagram",
+    "ad-library",
+    "competitive-intelligence",
+    "apify",
+    "clay"
+  ],
+  "icon": "./logo.png",
+  "documentationUrl": "https://mambabuilt.com/servers/meta-ad-library-monitor",
+  "supportUrl": "https://github.com/mambalabsdev/mcp-meta-ad-library-monitor/issues",
+  "userConfig": {
+    "apify_token": {
+      "type": "string",
+      "title": "Apify API token",
+      "description": "Apify API token from https://console.apify.com/account/integrations",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "mcpServers": {
+    "mamba-meta-ad-library-monitor": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@mambalabsdev/mcp-meta-ad-library-monitor@1.2.1"
+      ],
+      "env": {
+        "APIFY_TOKEN": "${user_config.apify_token}"
+      }
+    }
+  }
+}
